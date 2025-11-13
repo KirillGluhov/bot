@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  telegram-bot:
+    image: telegram-bot-go
+    build: .
+    container_name: telegram-bot
+    restart: unless-stopped
+    environment:
+      TELEGRAM_BOT_TOKEN: "${TELEGRAM_BOT_TOKEN}" # токен берётся из .env
+    volumes:
+      - bot_data:/app/data
+
+volumes:
+  bot_data:
